@@ -1,0 +1,43 @@
+# --- secrets / local config --------------------------------------------
+.env
+*.env.local
+
+# --- raw data ----------------------------------------------------------
+# Source CSVs are big (hundreds of MB) and freely re-downloadable from
+# gov.uk, so they are never committed.
+data/*.csv
+data/*.zip
+!data/.gitkeep
+!data/README.md
+
+# --- docker volumes (in case someone bind-mounts locally) --------------
+docker/mysql_data/
+docker/mysql-files/
+
+# --- PDI / Pentaho temp files ------------------------------------------
+*.ktr.bak
+*.prpt.bak
+.kettle/
+*.lock
+
+# --- MySQL dumps -------------------------------------------------------
+*.sql.bak
+*.sql.gz
+*.dump
+
+# --- OS / editors ------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# --- Python (if anyone adds notebooks later) ---------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

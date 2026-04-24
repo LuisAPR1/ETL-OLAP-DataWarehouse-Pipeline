@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aid-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpw}
+      MYSQL_DATABASE:      ${MYSQL_DATABASE:-uk_ppd}
+      MYSQL_USER:          ${DB_USER:-aid}
+      MYSQL_PASSWORD:      ${DB_PASSWORD:-aidpw}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      # Persistent DB files
+      - mysql_data:/var/lib/mysql
+      # Custom server config (enables local_infile, utf8mb4, etc.)
+      - ./mysql/my.cnf:/etc/mysql/conf.d/aid.cnf:ro
+      # Auto-executed the very first time the container is created
+      - ./mysql/initdb:/docker-entrypoint-initdb.d:ro
+      # Mount the repo's /data folder so LOAD DATA can reach the CSVs
+      - ../data:/var/lib/mysql-files
+    command:
+      - --local-infile=1
+      - --secure-file-priv=/var/lib/mysql-files
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost",
+             "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpw}"]
+      interval: 5s
+      timeout:  3s
+      retries:  20
+
+volumes:
+  mysql_data:

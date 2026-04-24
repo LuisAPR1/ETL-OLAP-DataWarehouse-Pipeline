@@ -1,0 +1,32 @@
+-- =====================================================================
+-- Task 12 - Greater London YoY for January
+-- For each GREATER LONDON district: Jan-2024 sales, Jan-2025 sales,
+-- and the % change.
+-- =====================================================================
+WITH
+  MEMBER [Measures].[Jan 2024] AS
+    ( [Measures].[Sales],
+      [Time].[Year].&[2024].FirstChild.FirstChild )
+
+  MEMBER [Measures].[Jan 2025] AS
+    ( [Measures].[Sales],
+      [Time].[Year].&[2025].FirstChild.FirstChild )
+
+  MEMBER [Measures].[Percent Change] AS
+    IIF(
+      [Measures].[Jan 2024] = 0,
+      NULL,
+      ( [Measures].[Jan 2025] - [Measures].[Jan 2024] )
+      / [Measures].[Jan 2024]
+    ),
+    FORMAT_STRING = '#0.00%'
+
+SELECT
+  { [Measures].[Jan 2024],
+    [Measures].[Jan 2025],
+    [Measures].[Percent Change] } ON COLUMNS,
+  FILTER(
+    [Location].[District].Members,
+    [Location].[District].CurrentMember.Parent.Name = "GREATER LONDON"
+  ) ON ROWS
+FROM [Sales]

@@ -1,0 +1,20 @@
+-- =====================================================================
+-- Task 10 - PRD report "SalesByCountyAboveOneBillion"
+-- Counties whose total 2025 sales exceed GBP 1,000,000,000 - alphabetic.
+-- =====================================================================
+WITH
+  MEMBER [Measures].[Total Amount] AS [Measures].[Sales],
+         FORMAT_STRING = '£ #,##0'
+SELECT
+  { [Measures].[Total Amount] } ON COLUMNS,
+  NON EMPTY
+    ORDER(
+      FILTER(
+        [Location.Location Hierarchy].[County].Members,
+        [Measures].[Total Amount] > 1000000000
+      ),
+      [Location.Location Hierarchy].[County].CurrentMember.Name,
+      ASC
+    ) ON ROWS
+FROM [Sales]
+WHERE ( [Time.Time Hierarchy].[Year].[2025] )

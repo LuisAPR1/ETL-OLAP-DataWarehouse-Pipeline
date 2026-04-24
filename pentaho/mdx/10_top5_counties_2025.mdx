@@ -1,0 +1,23 @@
+-- =====================================================================
+-- Task 10 - subreport "Top5SalesCountys"
+-- Top 5 counties by 2025 total sales (among those above GBP 1bn).
+-- The PRD sub-report feeds a pie chart; the accompanying Groovy script
+-- (pentaho/reports/top_n_piechart.groovy) collapses the remainder
+-- into an "Others" slice.
+-- =====================================================================
+WITH
+  MEMBER [Measures].[Total Amount] AS [Measures].[Sales],
+         FORMAT_STRING = '£ #,##0'
+SELECT
+  { [Measures].[Total Amount] } ON COLUMNS,
+  NON EMPTY
+    ORDER(
+      FILTER(
+        [Location.Location Hierarchy].[County].Members,
+        [Measures].[Total Amount] > 1000000000
+      ),
+      [Measures].[Total Amount],
+      DESC
+    ) ON ROWS
+FROM [Sales]
+WHERE ( [Time.Time Hierarchy].[Year].[2025] )

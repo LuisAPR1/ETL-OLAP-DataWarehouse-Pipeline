@@ -1,0 +1,22 @@
+-- =====================================================================
+-- Task 9 - Saiku Analytics
+-- Sales by MONTH x DISTRICT, restricted to the GREATER LONDON county.
+-- Cube: [Sales]
+-- =====================================================================
+WITH
+SET [Months] AS
+  [Time.Time Hierarchy].[Month].Members
+
+SET [GL Districts] AS
+  Filter(
+    [Location.Location Hierarchy].[District].Members,
+    Ancestor(
+      [Location.Location Hierarchy].[District].CurrentMember,
+      [Location.Location Hierarchy].[County]
+    ).Name = 'GREATER LONDON'
+  )
+
+SELECT
+  { [Measures].[Sales] } ON COLUMNS,
+  NON EMPTY NonEmptyCrossJoin([GL Districts], [Months]) ON ROWS
+FROM [Sales]

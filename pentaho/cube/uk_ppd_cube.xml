@@ -1,0 +1,54 @@
+<Schema name="uk_ppd_dw">
+  <Cube name="Sales" visible="true" cache="true" enabled="true">
+    <Table name="fact_sales">
+    </Table>
+    <Dimension type="StandardDimension" visible="true" foreignKey="property_key" name="Property">
+      <Hierarchy name="Property Hierarchy" visible="true" hasAll="true" allMemberName="All Propertys" primaryKey="property_key">
+        <Table name="dim_property">
+        </Table>
+        <Level name="Property_Type" visible="true" column="property_type" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="New Build" visible="true" column="new_build" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="Tenure" visible="true" column="tenure" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="Post Code" visible="true" column="postcode" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="Paon" visible="true" column="paon" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="Saon" visible="true" column="saon" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" visible="true" foreignKey="date_key" name="Time">
+      <Hierarchy name="Time Hierarchy" visible="true" hasAll="true" allMemberName="All Dates" primaryKey="date_key">
+        <Table name="dim_time">
+        </Table>
+        <Level name="Year" visible="true" column="year_num" type="Integer" uniqueMembers="false" levelType="TimeYears">
+        </Level>
+        <Level name="Quarter" visible="true" column="quarter_name" ordinalColumn="quarter_num" type="String" uniqueMembers="false" levelType="TimeQuarters">
+        </Level>
+        <Level name="Month" visible="true" column="month_name" ordinalColumn="month_num" type="String" uniqueMembers="false" levelType="TimeMonths">
+        </Level>
+        <Level name="Day" visible="true" column="day_of_month" type="Integer" uniqueMembers="false" levelType="TimeDays">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="location_key" name="Location">
+      <Hierarchy name="Location Hierarchy" visible="true" hasAll="true" allMemberName="All Locations" primaryKey="location_key">
+        <Table name="dim_location">
+        </Table>
+        <Level name="County" visible="true" column="county" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="District" visible="true" column="district" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+        <Level name="City" visible="true" column="city" type="String" uniqueMembers="false" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Sales" column="sales_amount" datatype="Numeric" formatString="&#163; #,###" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Transactions" column="transaction_count" datatype="Numeric" formatString="#,###" aggregator="sum" visible="true">
+    </Measure>
+  </Cube>
+</Schema>
